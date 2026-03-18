@@ -10,25 +10,176 @@ st.set_page_config(
     layout="wide"
 )
 
+# ---------------- THEME SETTINGS ----------------
+mode = st.sidebar.radio("Theme", ["Dark", "Light"], index=0)
+
+if mode == "Dark":
+    bg = "#0f172a"
+    fg = "#e2e8f0"
+    app_bg = "#0f172a"
+    card_bg = "#020617"
+    text_color = "#94a3b8"
+    accent = "#38bdf8"
+    heading = "#38bdf8"
+    sidebar_bg = "#020617"
+    sidebar_fg = "#e2e8f0"
+    input_bg = "#020617"
+    input_border = "#1e293b"
+    code_bg = "#020617"
+    divider = "#1e293b"
+else:
+    bg = "#f8fafc"
+    fg = "#0f172a"
+    app_bg = "#f8fafc"
+    card_bg = "#ffffff"
+    text_color = "#334155"
+    accent = "#2563eb"
+    heading = "#1d4ed8"
+    sidebar_bg = "#e2e8f0"
+    sidebar_fg = "#0f172a"
+    input_bg = "#ffffff"
+    input_border = "#cbd5e1"
+    code_bg = "#f1f5f9"
+    divider = "#cbd5e1"
+
 # ---------------- CUSTOM CSS ----------------
-st.markdown("""
+st.markdown(f"""
 <style>
-body {
-    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-}
-.stTextArea textarea {
-    background-color: #1e1e1e !important;
-    color: #00ffcc !important;
-    font-family: monospace;
+
+/* ===== MAIN BACKGROUND ===== */
+html, body {{
+    background: {bg};
+    color: {fg};
+    font-family: 'Inter', sans-serif;
+}}
+
+/* ===== APP CONTAINER ===== */
+.stApp {{
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.2), transparent 40%),
+                {app_bg};
+    min-height: 100vh;
+    padding: 20px 20px 60px 20px;
+}}
+
+/* ===== CARD AND SECTION STYLING ===== */
+.stMarkdown, .stTextArea, .stButton, .stTabs, .stSidebar, .css-1d391kg {{
+    border-radius: 16px;
+}}
+
+.stBlock, .css-1d391kg, .css-k1vhr4 {{
+    background: {card_bg} !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    border: 1px solid {input_border};
+}}
+
+/* ===== HEADINGS ===== */
+h1 {{
+    background: linear-gradient(90deg, {accent}, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 3.2rem !important;
+}}
+
+h2, h3 {{
+    color: {accent} !important;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+}}
+
+/* ===== PARAGRAPH TEXT ===== */
+p {{
+    color: {text_color};
+}}
+
+/* ===== TEXT AREA ===== */
+.stTextArea textarea {{
+    background-color: {input_bg} !important;
+    color: {fg} !important;
+    border: 1.5px solid {input_border} !important;
     border-radius: 10px;
-}
-.stButton button {
-    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    font-family: 'Fira Code', monospace;
+}}
+
+.stTextArea textarea:focus {{
+    border-color: {accent} !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}}
+
+/* ===== BUTTON ===== */
+.stButton button {{
+    background: linear-gradient(90deg, {accent}, #6366f1);
     color: white;
     border-radius: 8px;
     height: 45px;
-    font-weight: bold;
-}
+    font-weight: 600;
+    border: none;
+}}
+
+.stButton button:hover {{
+    background: linear-gradient(90deg, #0ea5e9, #4f46e5);
+}}
+
+/* ===== SIDEBAR ===== */
+[data-testid="stSidebar"] {{
+    background: {sidebar_bg};
+    border-right: 1px solid {input_border};
+}}
+
+[data-testid="stSidebar"] * {{
+    color: {sidebar_fg} !important;
+}}
+
+/* ===== TABS ===== */
+.stTabs [data-baseweb="tab"] {{
+    color: {text_color} !important;
+    font-weight: 600;
+}}
+
+.stTabs [aria-selected="true"] {{
+    color: {accent} !important;
+    border-bottom: 2px solid {accent};
+}}
+
+/* ===== METRICS ===== */
+[data-testid="stMetricValue"] {{
+    color: {accent};
+    font-size: 2rem;
+    font-weight: 700;
+}}
+
+/* ===== CODE BLOCK ===== */
+.stCode {{
+    background: {code_bg} !important;
+    border: 1px solid {input_border} !important;
+}}
+
+/* ===== SUCCESS ===== */
+.stSuccess {{
+    background: rgba(34, 197, 94, 0.1) !important;
+    color: #16a34a !important;
+}}
+
+/* ===== ERROR ===== */
+.stError {{
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #dc2626 !important;
+}}
+
+/* ===== WARNING ===== */
+.stWarning {{
+    background: rgba(245, 158, 11, 0.1) !important;
+    color: #b45309 !important;
+}}
+
+/* ===== DIVIDER ===== */
+hr {{
+    border: none;
+    height: 1px;
+    background: {divider};
+    margin: 20px 0;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
